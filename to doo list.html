@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To do list</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f9f9f9;
+        padding: 40px;
+        max-width: 400px;
+        margin: auto;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+
+      #task_input {
+        width: 70%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+
+      #add_task {
+        padding: 10px 15px;
+        font-size: 16px;
+        margin-left: 8px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      #add_task:hover {
+        background-color: #0056b3;
+      }
+
+      .task_list {
+        margin-top: 20px;
+      }
+
+      .task_list p {
+        background: white;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .done {
+        color: #6c757d;
+        text-decoration: line-through;
+      }
+
+      .task_list button {
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        margin-left: 8px;
+        padding: 5px 8px;
+        border-radius: 3px;
+        transition: background-color 0.2s ease;
+      }
+
+      .task_list button:first-of-type {
+        color: #28a745;
+      }
+
+      .task_list button:first-of-type:hover {
+        background-color: #d4edda;
+      }
+
+      .task_list button:last-of-type {
+        color: #dc3545;
+      }
+
+      .task_list button:last-of-type:hover {
+        background-color: #f8d7da;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>This is To do list application</h1>
+
+    <input type="text" id="task_input" placeholder="tasks to do " />
+    <button id="add_task" onclick="addTask()">add</button>
+
+    <div class="task_list"></div>
+
+    <script>
+      function addTask() {
+        let task = document.getElementById("task_input");
+        let task_data = task.value.trim();
+        if (task_data == "") {
+          return;
+        }
+
+        const p = document.createElement("p");
+        p.innerText = task_data;
+
+        const done = document.createElement("button");
+
+        done.innerText = "Done";
+
+        done.onclick = function () {
+          p.classList.toggle("done");
+        };
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.innerText = "Delete";
+
+        deleteBtn.onclick = function () {
+          p.remove();
+        };
+
+        p.appendChild(done);
+        p.appendChild(deleteBtn);
+
+        document.querySelector(".task_list").appendChild(p);
+
+        task.value = "";
+      }
+    </script>
+  </body>
+</html>
